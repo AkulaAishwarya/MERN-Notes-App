@@ -1,0 +1,107 @@
+📝 Simple MERN Notes App 
+
+## Project Overview
+
+Welcome to the Simple MERN Notes App repository!
+This is a Notes Management Application.
+It allows users to create, view, update, delete, and search notes.
+Additional features include category filter, dark mode, loading spinners, and toast notifications.
+
+## Backend
+
+- **Technology**: Node.js + Express + MongoDB (Mongoose)
+
+### API Endpoints
+
+Method	      Endpoint	          Function
+
+GET	        /api/notes	       List all notes
+POST    	/api/notes	       Create a new note
+GET	        /api/notes/:id	   Get a single note
+PUT	        /api/notes/:id	   Update a note
+DELETE	    /api/notes/:id	   Delete a note
+
+
+## Notes on MongoDB
+
+Added category field and a text index for efficient search.
+
+Mongoose automatically builds indexes on app start (if enabled).
+
+Optional: to manually ensure index in Mongo shell:
+```bash
+db.notes.createIndex({ title: "text", description: "text", category: "text" })
+```
+
+Existing notes without category will fallback to "general"; new notes get the default.
+## Frontend 
+
+- **Technology**: React.js + Axios + React Router
+
+### Pages:
+
+Notes List Page: Displays all notes in cards
+
+Add Note Page: Form with title, description, and category
+
+Edit Note Page: Pre-filled form to edit note
+
+View Single Note Page: Displays note details in a clean layout
+
+
+### Enhancements Implemented
+
+Search bar to find notes by title or description
+
+Category field for notes
+
+Light/Dark mode toggle 
+
+Toast notifications for success/error messages
+
+Loading spinners during API calls
+
+## How to Run
+
+## Backend
+
+Navigate to the backend folder:
+```bash
+cd notes-backend
+```
+
+Install dependencies:
+```bash
+npm install
+```
+
+### Create a .env file:
+
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster-address>/dbname?retryWrites=true&w=majority
+PORT=4000
+
+
+Start the server:
+```bash
+node server.js
+```
+
+Server runs at: http://localhost:4000
+
+## Frontend
+
+Navigate to the frontend folder:
+```bash
+cd notes-frontend
+```
+
+Install dependencies:
+```
+npm install
+```
+
+Start the React app:
+```bash
+npm start
+```
+Frontend runs at: http://localhost:3000
